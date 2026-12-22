@@ -1,0 +1,9 @@
+[
+  {"question":"What approval is required for purchases above EUR 25,000?", "expected":"Purchase approval matrix", "quote":"CFO approval", "mode":"answer"},
+  {"question":"What DPA approval is needed for vendors processing customer personal data?", "expected":"Vendor onboarding policy", "quote":"signed data processing agreement", "mode":"answer"},
+  {"question":"How should suspected compromised credentials be reported?", "expected":"Incident response procedure", "quote":"security operations team immediately", "mode":"answer"},
+  {"question":"Who approves privileged production access?", "expected":"Data access and retention policy", "quote":"system owner and security team", "mode":"answer"},
+  {"question":"Who may execute agreements and when should approvals be recorded?", "expected":"Contract review checklist", "quote":"authorized signatories", "mode":"answer"},
+  {"question":"How long are operational audit logs retained?", "expected":"Data access and retention policy", "quote":"twelve months", "mode":"answer"},
+  {"question":"What is the recipe for sourdough bread?", "expected":null, "quote":null, "mode":"abstain"}
+]

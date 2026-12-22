@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Vendor onboarding policy",
+    "category": "Procurement",
+    "text": "VENDOR ONBOARDING POLICY • v2.1 • Synthetic demonstration document\n\nAll new vendors must complete a security and privacy questionnaire before onboarding. Procurement verifies business registration, tax identity and beneficial ownership.\n\nVendors processing customer personal data require a signed data processing agreement (DPA) and approval from the privacy team before access is granted.\n\nHigh-risk vendors require security review and documented mitigation before contracting. No exceptions are granted without written approval from the Head of Risk.\n\nThe vendor owner records the final decision in the procurement register. Evidence and reviewer identity must be retained for three years."
+  },
+  {
+    "title": "Purchase approval matrix",
+    "category": "Finance",
+    "text": "PURCHASE APPROVAL MATRIX • v1.4 • Synthetic demonstration document\n\nPurchases below EUR 5,000 require approval from the requesting department manager and a valid cost center.\n\nPurchases from EUR 5,000 through EUR 25,000 require approvals from the department manager and Finance. Purchases above EUR 25,000 additionally require CFO approval.\n\nContract splitting to avoid approval thresholds is prohibited. Related purchases must be aggregated when determining the applicable threshold.\n\nA purchase order must be issued before committing funds. Finance validates the invoice against the order and receipt."
+  },
+  {
+    "title": "Incident response procedure",
+    "category": "Security",
+    "text": "INCIDENT RESPONSE PROCEDURE • v3.0 • Synthetic demonstration document\n\nSuspected data exposure, compromised credentials and unauthorized production access must be reported to the security operations team immediately.\n\nSeverity 1 incidents include confirmed customer data exposure or major production unavailability. The security incident commander must be assigned and the response record opened.\n\nThe incident commander coordinates containment and assigns owners for investigation and recovery. Preserve relevant evidence; do not delete logs or alter affected systems without authorization.\n\nOnly the legal and communications teams authorize external incident notifications. Document decisions and complete a post-incident review within ten business days."
+  },
+  {
+    "title": "Data access and retention policy",
+    "category": "Privacy",
+    "text": "DATA ACCESS AND RETENTION POLICY • v1.8 • Synthetic demonstration document\n\nAccess to customer records is granted using least privilege and documented business need. Access requests must identify the dataset, purpose and requested duration.\n\nPrivileged production access requires approval from the system owner and security team. Access is reviewed quarterly and revoked when no longer necessary.\n\nCustomer export requests require privacy-team review. Customer personal data must not be transferred to non-approved external services.\n\nOperational audit logs are retained for twelve months. Employee access records and approval decisions are retained for three years."
+  },
+  {
+    "title": "Contract review checklist",
+    "category": "Legal",
+    "text": "CONTRACT REVIEW CHECKLIST • v2.0 • Synthetic demonstration document\n\nLegal reviews non-standard contract terms, including liability, indemnity, confidentiality and termination. The contract owner supplies the proposed agreement and a business justification.\n\nContracts involving customer data require privacy review and an appropriate DPA. Information security reviews contractual security obligations before signature.\n\nOnly authorized signatories may execute agreements. Procurement and legal approvals must be recorded before any contractual commitment.\n\nAutomated systems may prepare review summaries and draft internal tasks. Human reviewers make acceptance, signature and exception decisions."
+  }
+]
