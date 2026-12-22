@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvidenceOps | Enterprise intelligence workspace</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z"/><path d="M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></div><div>EvidenceOps<small>INTELLIGENCE WORKSPACE</small></div></div>
+  <nav id="nav" aria-label="Workspace">
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="workspace"><span class="nav-icon">⌘</span>Agent workspace</button>
+    <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span>Knowledge base</button>
+    <button class="nav-item" data-view="graph"><span class="nav-icon">◈</span>Knowledge map</button>
+    <button class="nav-item" data-view="actions"><span class="nav-icon">✓</span>Human review <span class="nav-count" id="review-count">0</span></button>
+    <div class="nav-label spaced">OBSERVABILITY</div>
+    <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>Run history</button>
+    <button class="nav-item" data-view="evaluation"><span class="nav-icon">▥</span>Evaluation lab</button>
+    <button class="nav-item" data-view="audit"><span class="nav-icon">≡</span>Audit trail</button>
+  </nav>
+  <div class="sidebar-bottom"><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a><div class="system"><span class="pulse"></span><div>Local workspace<small id="provider">Connecting...</small></div></div><div class="version">v0.1 · Portfolio prototype</div></div>
+</aside>
+<main>
+  <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Agent workspace</strong></div><div class="top-right"><span class="dot"></span> System ready <span class="demo-badge">DEMO DATA</span></div></header>
+  <div class="content">
+    <div id="error" class="error hidden" role="alert"></div>
+    <section id="workspace" class="view active">
+      <div class="eyebrow">ENTERPRISE INTELLIGENCE</div>
+      <div class="heading-row"><div><h1>Agent workspace</h1><p>Turn organizational knowledge into source-grounded workflows.</p></div><div class="engine-tag"><span class="dot"></span><span id="engine-tag">Local mode</span></div></div>
+      <div class="metrics">
+        <article><span>Knowledge documents</span><strong id="metric-docs">—</strong><small>Indexed source files</small></article>
+        <article><span>Evidence passages</span><strong id="metric-chunks">—</strong><small>Searchable context</small></article>
+        <article><span>Completed runs</span><strong id="metric-runs">—</strong><small>Traceable workflows</small></article>
+        <article><span>Pending reviews</span><strong id="metric-pending">—</strong><small>Awaiting human decision</small></article>
+      </div>
+      <div class="workspace-grid">
+        <div class="panel composer">
+          <div class="panel-top"><div><h2>New agent run</h2><p>Ask a question or prepare an internal review.</p></div><span class="tag">Evidence-first</span></div>
+          <div class="mode-toggle" role="group" aria-label="Workflow mode"><button class="selected" data-mode="auto">Auto plan</button><button data-mode="answer">Ask knowledge base</button><button data-mode="review">Prepare review</button></div>
+          <form id="run-form"><label for="question">Your task</label><textarea id="question" required minlength="3" maxlength="500" placeholder="e.g. What approvals are needed for a €30,000 purchase?"></textarea><div class="form-footer"><span>Source citations · Grounding checks</span><button class="primary" id="run-button" type="submit">Run agents <span>↗</span></button></div></form>
+          <div class="examples"><div class="subhead">Try a sample task</div>
+            <button data-prompt="What approvals are required for purchases above EUR 25,000?" data-prompt-mode="answer"><span class="example-icon finance">€</span><div><b>Purchase approvals</b><small>Finance policy</small></div><span>↗</span></button>
+            <button data-prompt="What security questionnaire and DPA requirements apply to vendors processing customer personal data?" data-prompt-mode="review"><span class="example-icon risk">◇</span><div><b>Vendor onboarding</b><small>Procurement & privacy</small></div><span>↗</span></button>
+            <button data-prompt="What should we do about suspected compromised credentials?" data-prompt-mode="answer"><span class="example-icon security">!</span><div><b>Security incident</b><small>Response procedure</small></div><span>↗</span></button>
+          </div>
+        </div>
+        <aside class="panel pipeline"><div class="panel-top"><div><h2>Agent pipeline</h2><p>Every stage produces an audit event.</p></div><span class="pill good">4 + review</span></div>
+          <div id="pipeline-stages"></div><div class="pipeline-note"><span>◎</span> Review mode creates a local approval record. No external systems are modified.</div>
+        </aside>
+      </div>
+      <div id="run-result" class="result hidden"></div>
+    </section>
+    <section id="documents" class="view"><div class="heading-row"><div><h1>Knowledge base</h1><p>Manage indexed policies and upload additional documents.</p></div></div>
+      <div class="panel upload-panel"><h2>Ingest document</h2><form id="upload-form"><label>Document (PDF, TXT, Markdown, max 2 MB)<input required type="file" id="file" accept=".pdf,.txt,.md"></label><label>Category<input id="category" maxlength="50" value="Uploaded"></label><button class="primary" type="submit">Index document</button></form><p id="upload-status" class="muted"></p></div><div class="panel"><div class="panel-top"><h2>Indexed documents</h2><span id="docs-total" class="tag"></span></div><div id="docs-list"></div></div>
+    </section>
+    <section id="graph" class="view"><div class="heading-row"><div><h1>Knowledge map</h1><p>Explore category-to-document relationships in the indexed corpus.</p></div></div><div class="panel"><div id="graph-content"></div></div></section>
+    <section id="actions" class="view"><div class="heading-row"><div><h1>Human review</h1><p>Approve or reject draft local review records with a recorded rationale.</p></div></div><div id="action-list" class="stack"></div></section>
+    <section id="history" class="view"><div class="heading-row"><div><h1>Run history</h1><p>Inspect prior pipeline results, citations and execution traces.</p></div></div><div class="panel" id="history-list"></div></section>
+    <section id="evaluation" class="view"><div class="heading-row"><div><h1>Evaluation lab</h1><p>Measure the offline pipeline on a fixed, synthetic benchmark.</p></div><button class="primary" id="benchmark-button">Run benchmark</button></div><div id="evaluation-content" class="panel"></div></section>
+    <section id="audit" class="view"><div class="heading-row"><div><h1>Audit trail</h1><p>Application-recorded events in chronological order, newest first.</p></div></div><div id="audit-list" class="panel"></div></section>
+  </div>
+</main>
+</div>
+<dialog id="doc-dialog"><div class="dialog-header"><h2 id="doc-title">Document</h2><button id="close-dialog" aria-label="Close">×</button></div><pre id="doc-text"></pre></dialog>
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="/static/app.js" defer></script>
+</body></html>
